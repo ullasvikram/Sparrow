@@ -148,7 +148,7 @@ h2 {
   color: var(--mri-lime);
   margin: 10px 0;
 }
-</script>
+</style>
 </head>
 <body>
 
@@ -258,7 +258,7 @@ function choose(c){
   
   updateBars();
   feedback.textContent = c.p > 0 ? "🏆 STRATEGIC CHOICE IMPLEMENTED" : "⚠️ PERFORMANCE GAP ENCOUNTERED";
-  feedback.style.color = c.p > 0 ? "var(--mri-lime)" : "var(--mri-orange)";
+  feedback.style.color = c.p > 0 ? "#BBD437" : "#FF6C36"; // Lime or Vivid Orange
   
   stageIndex++;
   setTimeout(loadScenario, 1200);
@@ -266,13 +266,13 @@ function choose(c){
 
 function updateBars() {
   bars.budget.style.width = budget + "%";
-  bars.budget.style.backgroundColor = budget < 40 ? "var(--mri-vivid-orange)" : "var(--mri-lime)";
+  bars.budget.style.backgroundColor = budget < 40 ? "#FF6C36" : "#BBD437"; // Vivid Orange / Lime
   bars.time.style.width = timeline + "%";
-  bars.time.style.backgroundColor = timeline < 40 ? "var(--mri-vivid-orange)" : "var(--mri-lime)";
+  bars.time.style.backgroundColor = timeline < 40 ? "#FF6C36" : "#BBD437";
   bars.quality.style.width = quality + "%";
-  bars.quality.style.backgroundColor = quality < 40 ? "var(--mri-vivid-orange)" : "var(--mri-lime)";
+  bars.quality.style.backgroundColor = quality < 40 ? "#FF6C36" : "#BBD437";
   bars.morale.style.width = morale + "%";
-  bars.morale.style.backgroundColor = morale < 40 ? "var(--mri-vivid-orange)" : "var(--mri-lime)";
+  bars.morale.style.backgroundColor = morale < 40 ? "#FF6C36" : "#BBD437";
   document.getElementById("points").textContent = points;
 }
 
@@ -292,13 +292,13 @@ function startQuiz(){
       b.onclick=()=>{
         if(idx===q.c){
           points+=15;
-          b.style.background="var(--mri-lime)";
-          b.style.color="var(--mri-blue)";
-          b.style.borderColor="var(--mri-lime)";
+          b.style.background="#BBD437"; // MRI Lime
+          b.style.color="#044D66"; // MRI Blue
+          b.style.borderColor="#BBD437";
         }else{
           points-=10;
-          b.style.background="var(--mri-vivid-orange)";
-          b.style.borderColor="var(--mri-vivid-orange)";
+          b.style.background="#FF6C36"; // Vivid Orange
+          b.style.borderColor="#FF6C36";
         }
         div.querySelectorAll("button").forEach(btn=>btn.disabled=true);
       };
